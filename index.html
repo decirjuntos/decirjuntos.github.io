@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amigo Invisible · Decir Juntos</title>
+  <meta name="description" content="Sumate al Amigo Invisible de Decir Juntos: anotate y contanos qué te gustaría recibir.">
+  <link rel="icon" href="icono.png">
+  <link rel="apple-touch-icon" href="icono.png">
+  <meta name="theme-color" content="#eeefe7">
+
+  <!-- Vista previa al compartir por WhatsApp / redes -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="🎁 Amigo Invisible · Decir Juntos">
+  <meta property="og:description" content="Anotate y contanos qué te gustaría recibir.">
+  <meta property="og:image" content="https://decirjuntos.github.io/preview.jpg">
+  <meta property="og:url" content="https://decirjuntos.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <style>
+    html, body { margin:0; height:100%; background:#eeefe7; font-family:system-ui, sans-serif; }
+    iframe { position:fixed; inset:0; width:100%; height:100%; border:0; }
+    .cargando { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; color:#2d7676; }
+    .cargando img { width:120px; animation:latir 1.6s ease-in-out infinite; }
+    @keyframes latir { 50% { transform:scale(1.06); } }
+    .cargando a { color:#d9773a; font-size:14px; }
+  </style>
+</head>
+<body>
+  <div class="cargando" id="cargando">
+    <img src="icono.png" alt="">
+    <div>Cargando…</div>
+    <a id="directo" href="#" style="display:none">¿No carga? Abrir directamente</a>
+  </div>
+
+  <script>
+    // ⬇️ Pegá acá la URL de tu app (la que termina en /exec)
+    const APP_URL = 'PEGAR_ACA_LA_URL_QUE_TERMINA_EN_/exec';
+
+    const directo = document.getElementById('directo');
+    directo.href = APP_URL;
+
+    const f = document.createElement('iframe');
+    f.src = APP_URL;
+    f.title = 'Amigo Invisible';
+    f.allow = 'clipboard-write';
+    f.addEventListener('load', () => document.getElementById('cargando').style.display = 'none');
+    document.body.appendChild(f);
+
+    // Si en 8 segundos no cargó, ofrecer el enlace directo
+    setTimeout(() => { directo.style.display = 'inline'; }, 8000);
+  </script>
+</body>
+</html>
